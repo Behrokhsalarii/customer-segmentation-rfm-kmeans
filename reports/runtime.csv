@@ -1,0 +1,12 @@
+stage,seconds
+E0_load_standardize_contract,41.287
+E0_cleaning_and_rfm,1.552
+E2_k_scan_and_stability,25.736
+E1_cleaning_ablation,5.954
+E3_transform_and_weights,8.186
+E4_algorithms,5.312
+E5_stability,1.384
+E6_feature_ablation,2.686
+E8_backtest,1.126
+E7_rule_baseline,0.472
+E9_naming_audit,0.019

@@ -1,0 +1,6 @@
+transform,weights,role,mean_abs_skew_transformed,stability_mean_ari,stability_min_ari,backtest_repurchase_separation_pp,ari_vs_chosen_labels,silhouette_same_space_only,silhouette_note
+cap_standard,"recency_days=1,frequency=1,monetary=1",transform candidate,2.7658,0.9711,0.9558,48.3,0.2972,0.5236,not comparable across transforms; reported within-space only
+log_robust,"recency_days=1,frequency=1,monetary=1",transform candidate,0.6023,0.9539,0.8798,47.21,0.2927,0.3325,not comparable across transforms; reported within-space only
+quantile_normal,"recency_days=1,frequency=1,monetary=1",chosen transform,0.2041,0.9897,0.9848,48.4,1.0,0.3782,not comparable across transforms; reported within-space only
+quantile_normal,"recency_days=0.5,frequency=1,monetary=1",weight sensitivity,0.2041,0.787,0.4884,50.94,0.6833,0.4168,not comparable across transforms; reported within-space only
+quantile_normal,"recency_days=2,frequency=1,monetary=1",weight sensitivity,0.2041,0.9865,0.9793,43.25,0.6547,0.4375,not comparable across transforms; reported within-space only

@@ -1,0 +1,7 @@
+step,rule,action,rows_affected,pct_rows,gross_revenue_affected,pct_gross_revenue,net_revenue_affected,customers_affected
+1,missing_customer_id,exclude_from_rfm,135080,24.9267,1755276.64,16.4557,1447682.12,0
+2,exact_duplicates,drop,5225,0.9642,24199.01,0.2269,21546.39,960
+3,non_positive_price,exclude,40,0.0074,0.0,0.0,0.0,31
+4,non_product_stock_codes,exclude,1908,0.3521,149981.25,1.4061,13042.49,667
+5,cancellation_invoice_lines,retained_net,8506,1.5696,0.0,0.0,-471750.71,1534
+6,negative_quantity_non_cancellation_lines,retained_net,0,0.0,0.0,0.0,0.0,0

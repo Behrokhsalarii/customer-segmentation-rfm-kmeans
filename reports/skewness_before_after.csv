@@ -1,0 +1,4 @@
+feature,raw_skew,cap_standard_skew,log_robust_skew,quantile_normal_skew
+recency_days,1.246,1.242,-0.388,-0.005
+frequency,11.941,3.067,1.212,-0.519
+monetary,21.555,3.988,0.207,-0.088

@@ -1,0 +1,11 @@
+# NOT VALIDATED here (Docker unavailable). Mounts the raw data and artifacts from the host.
+services:
+  score:
+    build: .
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./artifacts:/app/artifacts
+      - ./reports:/app/reports
+    command: >
+      python -m customer_segmentation.score --artifact artifacts/model.joblib
+      --input "data/raw/Online Retail.xlsx" --output reports/customer_segments.csv

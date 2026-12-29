@@ -1,0 +1,11 @@
+customer_id,recency_days,frequency,monetary,segment_rule,segment_legacy_monetary_rank
+12590,211.38472222222222,1.0,9338.38,"Cluster B - lapsed, infrequent, low-value",At Risk
+12357,33.328472222222224,1.0,6207.67,"Cluster B - lapsed, infrequent, low-value",At Risk
+12688,113.63263888888889,1.0,4873.8099999999995,"Cluster B - lapsed, infrequent, low-value",At Risk
+12752,81.43611111111112,1.0,4366.78,"Cluster B - lapsed, infrequent, low-value",At Risk
+18251,87.37291666666667,1.0,4314.72,"Cluster B - lapsed, infrequent, low-value",At Risk
+12536,59.38055555555555,1.0,4151.26,"Cluster B - lapsed, infrequent, low-value",At Risk
+12378,129.55972222222223,1.0,4008.62,"Cluster B - lapsed, infrequent, low-value",At Risk
+15195,2.486111111111111,1.0,3861.0,"Cluster B - lapsed, infrequent, low-value",At Risk
+13135,196.54722222222222,1.0,3096.0,"Cluster B - lapsed, infrequent, low-value",At Risk
+18087,290.55347222222224,1.0,2917.3199999999993,Lost / Hibernating,Lost / Low Value

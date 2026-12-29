@@ -1,0 +1,5 @@
+cluster_id,segment,n_customers,pct_customers,pct_revenue,recency_mean,recency_median,frequency_mean,frequency_median,monetary_mean,monetary_median,pct_frequency_eq_1,pct_recency_gt_180,tenure_days_median,avg_basket_median,top_country
+0,"Cluster A - lapsed, frequent, high-value",1739,40.21,18.65,84.9,59.3,3.02,3.0,887.07,686.63,0.0,13.63,259.5,244.0,United Kingdom
+1,Lost / Hibernating,737,17.04,2.43,257.8,262.3,1.0,1.0,273.01,200.16,100.0,83.58,262.3,200.16,United Kingdom
+2,Champions,1088,25.16,74.86,16.6,10.4,10.7,7.0,5689.9,2728.7,0.0,0.09,326.5,353.85,United Kingdom
+3,"Cluster B - lapsed, infrequent, low-value",761,17.6,4.05,58.3,52.5,1.0,1.0,440.49,308.94,100.0,0.66,52.5,308.94,United Kingdom

@@ -1,0 +1,16 @@
+scheme,cluster_id,name,n_customers,pct_frequency_eq_1,pct_recency_gt_180,monetary_median,champion_whale_violation,champions_clusters,champions_members_with_frequency_1_pct,champions_members_recency_gt_180_pct
+legacy_monetary_rank_actual_means,0,Loyal Customers,1739,0.0,13.63,686.63,False,,,
+legacy_monetary_rank_actual_means,1,Lost / Low Value,737,100.0,83.58,200.16,False,,,
+legacy_monetary_rank_actual_means,2,Champions,1088,0.0,0.09,2728.7,False,,,
+legacy_monetary_rank_actual_means,3,At Risk,761,100.0,0.66,308.94,False,,,
+legacy_monetary_rank_actual_means,-1,SUMMARY,1088,,,,,1.0,0.0,0.09
+legacy_monetary_rank_capped_means (repository),0,Loyal Customers,1739,0.0,13.63,686.63,False,,,
+legacy_monetary_rank_capped_means (repository),1,Lost / Low Value,737,100.0,83.58,200.16,False,,,
+legacy_monetary_rank_capped_means (repository),2,Champions,1088,0.0,0.09,2728.7,False,,,
+legacy_monetary_rank_capped_means (repository),3,At Risk,761,100.0,0.66,308.94,False,,,
+legacy_monetary_rank_capped_means (repository),-1,SUMMARY,1088,,,,,1.0,0.0,0.09
+rule_based_all_dimensions (final),0,"Cluster A - lapsed, frequent, high-value",1739,0.0,13.63,686.63,False,,,
+rule_based_all_dimensions (final),1,Lost / Hibernating,737,100.0,83.58,200.16,False,,,
+rule_based_all_dimensions (final),2,Champions,1088,0.0,0.09,2728.7,False,,,
+rule_based_all_dimensions (final),3,"Cluster B - lapsed, infrequent, low-value",761,100.0,0.66,308.94,False,,,
+rule_based_all_dimensions (final),-1,SUMMARY,1088,,,,,1.0,0.0,0.09

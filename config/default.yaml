@@ -1,0 +1,99 @@
+# Run configuration for customer-segmentation-rfm-kmeans.
+#
+# Two kinds of values live here:
+#   * Pre-registered rules (the `decision` and `naming` sections). They are fixed
+#     before any segmentation result is produced; see reports/decision_log.md.
+#   * Choices that are only made after the experiments. `clustering.k` and
+#     `transform` stay null until the decision log records them, and the train
+#     CLI refuses to run while they are null or disagree with the log.
+
+project:
+  seed: 42
+
+data:
+  dataset_name: "Online Retail (UCI Machine Learning Repository)"
+  dataset_citation: "Chen, D. (2012). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33"
+  dataset_licence: "CC BY 4.0"
+  raw_path: "data/raw/Online Retail.xlsx"
+  raw_sha256: "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d"
+  schema_profile: "uci"         # uci | renamed (column names used by the original repo)
+  expected_rows: 541909
+  csv_encoding: "utf-8"
+
+cleaning:
+  missing_customer_id: "exclude_from_rfm"   # the only supported action; rows are audited
+  exact_duplicates: "drop"                  # drop | keep
+  non_positive_price: "exclude"             # exclude from Monetary and Frequency
+  non_product_stock_codes:
+    - "POST"
+    - "DOT"
+    - "M"
+    - "m"
+    - "BANK CHARGES"
+    - "AMAZONFEE"
+    - "CRUK"
+    - "D"
+    - "PADS"
+    - "C2"
+    - "S"
+    - "B"
+  non_product_stock_code_prefixes:
+    - "gift_0001_"
+  returns: "net"                             # net | gross (see README: net by default)
+
+rfm:
+  snapshot: "auto"                # "auto" = floor(last valid transaction day) + snapshot_offset_days
+  snapshot_offset_days: 1
+  monetary_policy: "net"          # net | gross (decision_log section 1)
+  features: ["recency_days", "frequency", "monetary"]   # RFM core; extras not adopted (E6, decision_log section 4)
+  extra_features: ["tenure_days", "avg_basket", "orders_per_month"]
+
+# Chosen after the experiments and recorded in reports/decision_log.md (train refuses to run otherwise).
+transform: "quantile_normal"      # cap_standard | log_robust | quantile_normal (set from reports/decision_log.md)
+weights:
+  recency_days: 1.0
+  frequency: 1.0
+  monetary: 1.0
+
+clustering:
+  algorithm: "kmeans"
+  k: 4                    # set from reports/decision_log.md
+  k_scan: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  n_init: 25
+  dbscan_min_samples: 10
+  dbscan_eps_grid: [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0]
+
+validation:
+  stability_refits: 5
+  stability_subsample_fraction: 0.8
+  seed_check_seeds: [42, 1, 2, 3, 4]
+
+decision:
+  # Pre-registered: decide transform first (stability), then k (business + silhouette).
+  rule_version: "1"
+  transform_stability_ks: [4, 5, 6]     # transform score = mean stability ARI over these k
+  business_k_min: 4                      # campaign playbook: 4 to 6 actionable segments
+  business_k_max: 6
+  min_segment_share: 0.03                # no segment below 3% of customers
+  stability_min_ari: 0.80                # mean refit ARI must reach this value
+  feature_adoption_min_separation_gain_pp: 2.0   # extras adopted only if backtest gain >= 2 pp
+
+naming:
+  # Thresholds are quantiles of the customer population, not hard-coded values.
+  recency_low_quantile: 0.25     # "recent"
+  recency_mid_quantile: 0.50
+  recency_high_quantile: 0.75    # "lapsed"
+  frequency_mid_quantile: 0.50
+  frequency_high_quantile: 0.75
+  monetary_mid_quantile: 0.50
+  monetary_high_quantile: 0.75
+  whale_monetary_quantile: 0.75  # F == 1 and monetary >= this quantile -> one-off high-value
+
+backtest:
+  t0: "2011-07-01"               # ~60% through the observation window; data before T0 only
+  t1: "2011-10-01"               # second snapshot for migration (features rebuilt as of T1)
+
+paths:
+  reports: "reports"
+  figures: "reports/figures"
+  artifacts: "artifacts"

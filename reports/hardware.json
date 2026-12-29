@@ -1,0 +1,6 @@
+{
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "logical_cpus": 2,
+  "memory_total_mb": 1982,
+  "platform": "Linux-6.1.190+-x86_64-with-glibc2.41"
+}

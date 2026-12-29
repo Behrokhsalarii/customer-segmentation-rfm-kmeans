@@ -1,0 +1,5 @@
+policy,customers,total_monetary,monetary_median,recency_median_days,pct_frequency_eq_1,ari_vs_default_labels_common_customers,common_customers,backtest_repurchase_separation_pp
+legacy_repo_deletions,4338,8887208.89,668.57,51.0,34.42,1.0,4338,
+net_no_nonproduct_exclusion,4322,8291748.56,653.33,50.51,34.24,0.7632,4322,48.11
+net_plus_nonproduct_exclusion (default),4325,8269637.32,648.41,50.55,34.64,0.7503,4325,48.4
+gross_plus_nonproduct_exclusion,4334,8737227.64,662.57,50.59,34.73,0.7543,4334,47.98

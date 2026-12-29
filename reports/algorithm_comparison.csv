@@ -1,0 +1,5 @@
+algorithm,n_clusters,coverage,noise_share,silhouette_assigned,davies_bouldin_assigned,calinski_harabasz_assigned,ari_vs_kmeans,nmi_vs_kmeans,verdict
+kmeans,4,1.0,0.0,0.3782,1.0252,12833.3,1.0,1.0,ship (final model)
+gmm,4,1.0,0.0,0.3533,1.4826,10363.86,0.4708,0.6258,no-ship: ARI below 0.80 vs K-Means
+agglomerative_ward,4,1.0,0.0,0.3307,1.1188,11844.37,0.6614,0.7394,no-ship: ARI below 0.80 vs K-Means
+dbscan,2,0.9806,0.0194,0.7443,0.3654,21978.72,0.4872,0.6204,no-ship: coverage below 95% or ARI below 0.80 vs K-Means

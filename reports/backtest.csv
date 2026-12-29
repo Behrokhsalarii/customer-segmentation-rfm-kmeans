@@ -1,0 +1,5 @@
+segment,n_customers_t0,pct_customers_t0,repurchase_rate_pct,future_orders_mean,future_monetary_mean,future_monetary_median,future_revenue_share_pct,overall_repurchase_rate_pct_customer_weighted,name_expectation,name_consistent_with_future
+Champions,639,21.66,94.05,6.308,3929.46,1646.07,69.73,67.12,above median,True
+Loyal Customers,956,32.41,73.22,1.836,621.45,374.17,16.5,67.12,above median,True
+"Cluster A - recent, infrequent, low-value",584,19.8,55.99,1.209,445.72,124.4,7.23,67.12,no expectation,True
+Lost / Hibernating,771,26.14,45.65,0.888,305.54,0.0,6.54,67.12,below median,True

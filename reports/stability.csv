@@ -1,0 +1,4 @@
+k,role,refit_ari_mean,refit_ari_min,refit_ari_max,seed_ari_mean,seed_ari_min,seeds_compared
+2,reference,1.0,1.0,1.0,1.0,1.0,4
+3,reference,0.9965,0.9927,0.9993,0.9997,0.9993,4
+4,chosen,0.9897,0.9848,0.995,0.9943,0.9882,4
