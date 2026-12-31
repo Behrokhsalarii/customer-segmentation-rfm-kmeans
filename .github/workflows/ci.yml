@@ -19,5 +19,5 @@ jobs:
           pip install -e .
       - name: Lint
         run: ruff check src tests scripts
-      - name: Unit and gate tests (the raw-data reproduction test is skipped in CI: no data)
+      - name: "Unit and gate tests (the raw-data reproduction test is skipped in CI: no data)"
         run: pytest -q
